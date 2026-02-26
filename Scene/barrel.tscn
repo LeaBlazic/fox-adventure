@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://bm1dg5dkj7puu"]
+
+[ext_resource type="Texture2D" uid="uid://b1r3rjbk3b7k4" path="res://assets/img/obstacles/barrel.png" id="1_wqe8y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wqe8y"]
+size = Vector2(92, 101)
+
+[node name="barrel" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("1_wqe8y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 1.5)
+shape = SubResource("RectangleShape2D_wqe8y")

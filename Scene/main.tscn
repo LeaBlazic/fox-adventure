@@ -1,0 +1,47 @@
+[gd_scene load_steps=9 format=3 uid="uid://b87ituntnmyam"]
+
+[ext_resource type="Script" uid="uid://dx7etptxxn5df" path="res://Scene/main.gd" id="1_2wwxx"]
+[ext_resource type="PackedScene" uid="uid://b3h62kvbceqry" path="res://Scene/bg.tscn" id="1_r34rm"]
+[ext_resource type="PackedScene" uid="uid://smio4dls3am8" path="res://Scene/ground.tscn" id="2_2wwxx"]
+[ext_resource type="PackedScene" uid="uid://cui88m80ab61v" path="res://Scene/Fox.tscn" id="3_3amdw"]
+[ext_resource type="PackedScene" uid="uid://c3bemwr87fck5" path="res://Scene/hud.tscn" id="5_3amdw"]
+[ext_resource type="PackedScene" uid="uid://berpik4ansr7g" path="res://Scene/game_over.tscn" id="6_1xcnr"]
+[ext_resource type="FontFile" uid="uid://bs32v5r1hwj65" path="res://assets/fonts/retro.ttf" id="6_75buv"]
+[ext_resource type="AudioStream" uid="uid://dvkppkgxf66a4" path="res://assets/sound/background.mp3" id="7_ow1sv"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_2wwxx")
+
+[node name="Bg" parent="." instance=ExtResource("1_r34rm")]
+
+[node name="Ground" parent="." instance=ExtResource("2_2wwxx")]
+
+[node name="Fox" parent="." instance=ExtResource("3_3amdw")]
+position = Vector2(123, 425)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="HUD" parent="." instance=ExtResource("5_3amdw")]
+
+[node name="HighScoreLabel" type="Label" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -302.0
+offset_bottom = 51.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("6_75buv")
+theme_override_font_sizes/font_size = 40
+text = "HIGH SCORE:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOver" parent="." instance=ExtResource("6_1xcnr")]
+process_mode = 2
+
+[node name="BgMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_ow1sv")
+autoplay = true
+bus = &"Music"
+parameters/looping = true

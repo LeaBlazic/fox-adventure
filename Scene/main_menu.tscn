@@ -1,0 +1,272 @@
+[gd_scene load_steps=15 format=3 uid="uid://bxbkkr451aygr"]
+
+[ext_resource type="Texture2D" uid="uid://t4haljjajtfc" path="res://assets/img/background2/plx-1.png" id="1_87ipw"]
+[ext_resource type="Script" uid="uid://diaqfwnfncc6w" path="res://Scene/main_menu.gd" id="1_hii65"]
+[ext_resource type="FontFile" uid="uid://bs32v5r1hwj65" path="res://assets/fonts/retro.ttf" id="2_hii65"]
+[ext_resource type="AudioStream" uid="uid://dvkppkgxf66a4" path="res://assets/sound/background.mp3" id="4_kqsxi"]
+[ext_resource type="AudioStream" uid="uid://bdqnh0anoeuw4" path="res://assets/sound/jump.wav" id="5_hptlk"]
+[ext_resource type="Script" uid="uid://c1r3k20rkn2vc" path="res://Scene/audio_control.gd" id="5_pvidh"]
+[ext_resource type="Script" uid="uid://hksrdbil486h" path="res://Scene/audio_control_2.gd" id="7_oqads"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kqsxi"]
+texture = ExtResource("1_87ipw")
+modulate_color = Color(0.57700837, 0.5770084, 0.57700837, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rhts7"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.19215687)
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kqsxi"]
+bg_color = Color(0.5211406, 0.5211406, 0.5211405, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.19215687)
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvidh"]
+bg_color = Color(0.6542321, 0.6542321, 0.654232, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.19215687)
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hptlk"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_pvidh"]
+color = Color(1, 1, 1, 1)
+thickness = 6
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_hptlk"]
+color = Color(0.022761418, 0.49385434, 0.8361658, 1)
+thickness = 6
+
+[node name="Main_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hii65")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_kqsxi")
+
+[node name="mainButtons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -82.0
+offset_right = 198.5
+offset_bottom = 103.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Button" type="Button" parent="mainButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_hii65")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kqsxi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pvidh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hptlk")
+text = "Start game"
+
+[node name="Button2" type="Button" parent="mainButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_hii65")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kqsxi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pvidh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hptlk")
+text = "Options"
+
+[node name="Button3" type="Button" parent="mainButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_hii65")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kqsxi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pvidh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hptlk")
+text = "Exit"
+
+[node name="HighScoreLabel" type="Label" parent="mainButtons"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 9
+theme_override_fonts/font = ExtResource("2_hii65")
+theme_override_font_sizes/font_size = 60
+text = "High score:  "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_kqsxi")
+autoplay = true
+bus = &"Music"
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_hptlk")
+autoplay = true
+bus = &"SFX"
+
+[node name="options" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -231.0
+offset_top = -116.0
+offset_right = 242.0
+offset_bottom = 143.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="options"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = -2.0
+offset_right = 4.0
+offset_bottom = 39.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.99116415, 0.99116427, 0.99116415, 1)
+theme_override_fonts/font = ExtResource("2_hii65")
+theme_override_font_sizes/font_size = 32
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="back" type="Button" parent="options/Label"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -155.5
+offset_top = 197.0
+offset_right = 156.5
+offset_bottom = 258.0
+grow_horizontal = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_hii65")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kqsxi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pvidh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hptlk")
+text = "Back"
+
+[node name="audioControl" type="HSlider" parent="options"]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 61.0
+offset_right = 378.0
+offset_bottom = 101.0
+theme_override_styles/slider = SubResource("StyleBoxLine_pvidh")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_hptlk")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_hptlk")
+max_value = 1.0
+step = 0.05
+value = 1.0
+script = ExtResource("5_pvidh")
+audio_bus_name = "Music"
+
+[node name="Label" type="Label" parent="options/audioControl"]
+layout_mode = 0
+offset_left = -77.0
+offset_top = 6.0
+offset_right = -27.0
+offset_bottom = 29.0
+text = "Music:"
+
+[node name="audioControl2" type="HSlider" parent="options"]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 105.0
+offset_right = 374.0
+offset_bottom = 145.0
+theme_override_styles/slider = SubResource("StyleBoxLine_pvidh")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_hptlk")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_hptlk")
+max_value = 1.0
+step = 0.05
+value = 1.0
+script = ExtResource("7_oqads")
+audio_bus_name = "SFX"
+
+[node name="Label" type="Label" parent="options/audioControl2"]
+layout_mode = 0
+offset_left = -67.0
+offset_top = 7.0
+offset_right = -17.0
+offset_bottom = 30.0
+text = "SFX:"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 289.0
+offset_top = 141.0
+offset_right = 860.0
+offset_bottom = 219.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 10
+theme_override_fonts/font = ExtResource("2_hii65")
+theme_override_font_sizes/font_size = 61
+text = "FOX ADVENTURE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="mainButtons/Button" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="mainButtons/Button2" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="mainButtons/Button3" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="options/Label/back" to="." method="_on_back_options_pressed"]
+[connection signal="value_changed" from="options/audioControl" to="options/audioControl" method="_on_value_changed"]
+[connection signal="value_changed" from="options/audioControl2" to="options/audioControl2" method="_on_value2_changed"]
